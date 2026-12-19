@@ -35,7 +35,17 @@ jobs:
           gradle-version: "9.9.4"
 
       - name: Lint, test and build debug APK
-        run: gradle --no-daemon lintDebug testDebugUnitTest assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! gradle --no-daemon --console=plain lintDebug testDebugUnitTest assembleDebug 2>&1 | tee build.log; then
+            # Surface the cause as annotations, which are readable without signing in.
+            grep -E '^(e: |w: .*error)|error:|What went wrong|Could not|Caused by|Execution failed|> ' build.log \
+              | grep -v '^> Task' | head -n 40 | while IFS= read -r line; do
+                echo "::error::${line//%/%25}"
+              done
+            exit 1
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
