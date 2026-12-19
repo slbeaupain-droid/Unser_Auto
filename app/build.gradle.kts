@@ -5,12 +5,17 @@ plugins {
 
 android {
     namespace = "de.unserauto.app"
-    compileSdk = 36
+    compileSdk {
+        // Compose 1.13 requires compiling against API 37.1 or later.
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "de.unserauto.app"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
     }

@@ -40,7 +40,7 @@ jobs:
           set -o pipefail
           if ! gradle --no-daemon --console=plain lintDebug testDebugUnitTest assembleDebug 2>&1 | tee build.log; then
             # Surface the cause as annotations, which are readable without signing in.
-            grep -E '^(e: |w: .*error)|error:|What went wrong|Could not|Caused by|Execution failed|> ' build.log \
+            grep -E '^(e: |w: .*error)|error:|What went wrong|Could not|Caused by|[Dd]ependency |requires|Execution failed|> ' build.log \
               | grep -v '^> Task' | head -n 40 | while IFS= read -r line; do
                 echo "::error::${line//%/%25}"
               done
