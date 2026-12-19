@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Unser Auto</string>
+    <string name="default_vehicle_name">Unser Auto</string>
+    <string name="updated_minutes_ago">Aktualisiert vor %1$d Min.</string>
+    <string name="action_refresh">Aktualisieren</string>
+    <string name="action_settings">Einstellungen</string>
+
+    <string name="battery">Akku</string>
+    <string name="range">Reichweite</string>
+    <string name="range_value">%1$d km</string>
+    <string name="status_locked">Verriegelt</string>
+    <string name="status_unlocked">Offen</string>
+    <string name="status_inside_temp">Innen %1$d °C</string>
+    <string name="status_plugged">Eingesteckt</string>
+    <string name="status_not_plugged">Nicht eingesteckt</string>
+
+    <string name="tile_climate">Klimatisieren</string>
+    <string name="tile_climate_running">Läuft · noch %1$d Min.</string>
+    <string name="tile_climate_ready">Bereit</string>
+    <string name="tile_unlock">Entriegeln</string>
+    <string name="tile_unlock_sub">Ist verriegelt</string>
+    <string name="tile_lock">Verriegeln</string>
+    <string name="tile_lock_sub">Ist offen</string>
+    <string name="tile_charge_limit" formatted="false">Laden bis 80 %</string>
+    <string name="tile_charge_limit_on">Eingeschaltet</string>
+    <string name="tile_charge_limit_off">Ausgeschaltet</string>
+    <string name="tile_lights">Licht</string>
+    <string name="tile_lights_sub">Auto im Parkhaus finden</string>
+
+    <string name="next_climate">Nächste Klimatisierung</string>
+    <string name="connected_home">Verbunden mit Home Assistant</string>
+    <string name="preview_notice">Vorschau mit Beispielwerten · noch nicht verbunden</string>
+</resources>
