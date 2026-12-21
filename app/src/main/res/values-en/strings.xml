@@ -104,4 +104,7 @@
     <string name="color_green">Green</string>
     <string name="color_red">Red</string>
     <string name="color_white">White</string>
+
+    <string name="lan_title">Allow home network access</string>
+    <string name="lan_body">The app needs permission for devices on the local network, otherwise it cannot reach Home Assistant. Tap Open settings, then Permissions, Nearby devices, and allow access.</string>
 </resources>

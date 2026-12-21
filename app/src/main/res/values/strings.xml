@@ -104,4 +104,7 @@
     <string name="color_green">Grün</string>
     <string name="color_red">Rot</string>
     <string name="color_white">Weiß</string>
+
+    <string name="lan_title">Zugriff aufs Heimnetz erlauben</string>
+    <string name="lan_body">Die App braucht die Erlaubnis für Geräte im lokalen Netzwerk, sonst erreicht sie Home Assistant nicht. Tippe auf Einstellungen öffnen, dann Berechtigungen, Geräte in der Nähe, und erlaube den Zugriff.</string>
 </resources>

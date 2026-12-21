@@ -1,6 +1,18 @@
 package de.unserauto.app
 
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -15,6 +27,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import de.unserauto.app.R
 import de.unserauto.app.ui.Action
 import de.unserauto.app.ui.AppViewModel
 import de.unserauto.app.ui.SetupScreen
@@ -36,8 +49,53 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Since Android 17, reaching the home network needs this runtime permission. */
+private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
+private const val LOCAL_NETWORK_SDK = 37
+
 @Composable
 private fun App(vm: AppViewModel = viewModel()) {
+    LocalNetworkPermission(onGranted = vm::refreshNow)
+    AppContent(vm)
+}
+
+@Composable
+private fun LocalNetworkPermission(onGranted: () -> Unit) {
+    if (Build.VERSION.SDK_INT < LOCAL_NETWORK_SDK) return
+    val context = LocalContext.current
+    var granted by remember {
+        mutableStateOf(context.checkSelfPermission(LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED)
+    }
+    var denied by remember { mutableStateOf(false) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        granted = ok
+        denied = !ok
+        if (ok) onGranted()
+    }
+    LaunchedEffect(Unit) { if (!granted) launcher.launch(LOCAL_NETWORK) }
+    if (denied) {
+        AlertDialog(
+            onDismissRequest = { denied = false },
+            containerColor = AppColors.Surface,
+            title = { Text(stringResource(R.string.lan_title), color = AppColors.Text) },
+            text = { Text(stringResource(R.string.lan_body), color = AppColors.TextMuted) },
+            confirmButton = {
+                TextButton(onClick = {
+                    denied = false
+                    context.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
+                    )
+                }) { Text(stringResource(R.string.action_open_settings), color = AppColors.Accent) }
+            },
+            dismissButton = {
+                TextButton(onClick = { denied = false }) { Text(stringResource(R.string.action_cancel), color = AppColors.Text) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun AppContent(vm: AppViewModel) {
     val form = vm.setup
     if (form != null) {
         val isSettings = form.hasStoredToken
