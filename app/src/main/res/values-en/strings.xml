@@ -3,6 +3,8 @@
     <string name="app_name">Our Car</string>
     <string name="default_vehicle_name">Our car</string>
     <string name="updated_minutes_ago">Car data: %1$d min ago</string>
+    <string name="updated_hours_ago">Car data: %1$d h ago</string>
+    <string name="updated_days_ago">Car data: %1$d days ago</string>
     <string name="updated_just_now">Car data: just now</string>
     <string name="updated_unknown">No data yet</string>
     <string name="action_refresh">Refresh</string>
@@ -27,7 +29,7 @@
     <string name="tile_unlock_sub">Currently locked</string>
     <string name="tile_lock">Lock</string>
     <string name="tile_lock_sub">Currently unlocked</string>
-    <string name="tile_charge_limit" formatted="false">Charge to 80 %</string>
+    <string name="tile_charge_limit" formatted="false">Charge to 80 %</string>
     <string name="tile_charge_limit_on">On</string>
     <string name="tile_charge_limit_off">Off</string>
     <string name="tile_lights">Lights</string>

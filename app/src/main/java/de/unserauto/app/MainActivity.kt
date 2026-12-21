@@ -5,6 +5,9 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -145,6 +148,8 @@ private fun AppContent(vm: AppViewModel) {
 
     var now by remember { mutableStateOf(Instant.now()) }
     var confirmUnlock by remember { mutableStateOf(false) }
+    // Measured here, outside the sheet: inside its own window the bar height can read as 0.
+    val navBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val lifecycleOwner = LocalLifecycleOwner.current
 
     // Refresh only while the app is visible; the car data changes about once a minute.
@@ -185,6 +190,7 @@ private fun AppContent(vm: AppViewModel) {
 
     if (confirmUnlock) {
         UnlockSheet(
+            bottomInset = navBarHeight,
             onConfirm = {
                 confirmUnlock = false
                 vm.send(Action.UNLOCK)

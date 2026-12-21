@@ -3,6 +3,8 @@
     <string name="app_name">Unser Auto</string>
     <string name="default_vehicle_name">Unser Auto</string>
     <string name="updated_minutes_ago">Daten vom Auto: vor %1$d Min.</string>
+    <string name="updated_hours_ago">Daten vom Auto: vor %1$d Std.</string>
+    <string name="updated_days_ago">Daten vom Auto: vor %1$d Tagen</string>
     <string name="updated_just_now">Daten vom Auto: gerade eben</string>
     <string name="updated_unknown">Noch keine Daten</string>
     <string name="action_refresh">Aktualisieren</string>
@@ -27,7 +29,7 @@
     <string name="tile_unlock_sub">Ist verriegelt</string>
     <string name="tile_lock">Verriegeln</string>
     <string name="tile_lock_sub">Ist offen</string>
-    <string name="tile_charge_limit" formatted="false">Laden bis 80 %</string>
+    <string name="tile_charge_limit" formatted="false">Laden bis 80 %</string>
     <string name="tile_charge_limit_on">Eingeschaltet</string>
     <string name="tile_charge_limit_off">Ausgeschaltet</string>
     <string name="tile_lights">Licht</string>

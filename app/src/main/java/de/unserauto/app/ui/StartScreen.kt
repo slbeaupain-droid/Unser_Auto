@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -129,7 +128,9 @@ private fun Header(
                 when {
                     minutesAgo == null -> stringResource(R.string.updated_unknown)
                     minutesAgo < 1 -> stringResource(R.string.updated_just_now)
-                    else -> stringResource(R.string.updated_minutes_ago, minutesAgo.toInt())
+                    minutesAgo < 60 -> stringResource(R.string.updated_minutes_ago, minutesAgo.toInt())
+                    minutesAgo < 48 * 60 -> stringResource(R.string.updated_hours_ago, (minutesAgo / 60).toInt())
+                    else -> stringResource(R.string.updated_days_ago, (minutesAgo / (24 * 60)).toInt())
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = AppColors.TextMuted,
@@ -544,10 +545,10 @@ private fun ConnectionLine(error: HaError?, hasData: Boolean) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UnlockSheet(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+fun UnlockSheet(bottomInset: androidx.compose.ui.unit.Dp, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = AppColors.Surface) {
         Column(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
+            Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Box(
