@@ -30,6 +30,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.unserauto.app.R
 import de.unserauto.app.ui.Action
 import de.unserauto.app.ui.AppViewModel
+import de.unserauto.app.ui.ScheduleEditScreen
+import de.unserauto.app.ui.ScheduleListScreen
 import de.unserauto.app.ui.SetupScreen
 import de.unserauto.app.ui.StartScreen
 import de.unserauto.app.ui.StartUi
@@ -112,6 +114,35 @@ private fun AppContent(vm: AppViewModel) {
         return
     }
 
+    val editing = vm.editing
+    if (editing != null) {
+        BackHandler { vm.closeSchedules() }
+        ScheduleEditScreen(
+            initial = editing,
+            isNew = vm.schedules?.none { it.slot == editing.slot } != false,
+            busy = vm.scheduleBusy,
+            error = vm.scheduleError,
+            onBack = vm::closeSchedules,
+            onSave = vm::saveSchedule,
+            onDelete = vm::deleteSchedule,
+        )
+        return
+    }
+    if (vm.showSchedules) {
+        BackHandler { vm.closeSchedules() }
+        ScheduleListScreen(
+            schedules = vm.schedules,
+            freeSlot = vm.freeSlot,
+            busy = vm.scheduleBusy,
+            error = vm.scheduleError,
+            onBack = vm::closeSchedules,
+            onNew = vm::newSchedule,
+            onEdit = vm::editSchedule,
+            onToggle = vm::setScheduleActive,
+        )
+        return
+    }
+
     var now by remember { mutableStateOf(Instant.now()) }
     var confirmUnlock by remember { mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -149,6 +180,7 @@ private fun AppContent(vm: AppViewModel) {
         onSettings = vm::openSettings,
         onAction = vm::send,
         onUnlockRequest = { confirmUnlock = true },
+        onSchedules = vm::openSchedules,
     )
 
     if (confirmUnlock) {

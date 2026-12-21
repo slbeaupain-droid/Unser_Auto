@@ -11,6 +11,9 @@ import de.unserauto.app.data.HaError
 import de.unserauto.app.data.SecureStore
 import de.unserauto.app.data.VehicleEntities
 import de.unserauto.app.data.VehicleState
+import de.unserauto.app.data.Schedule
+import de.unserauto.app.data.ScheduleWriter
+import de.unserauto.app.data.HaState
 import de.unserauto.app.ui.theme.AccentChoice
 import de.unserauto.app.ui.theme.AppColors
 import java.time.Instant
@@ -74,6 +77,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     var command by mutableStateOf<CommandPhase?>(null)
+        private set
+
+    /** Climate schedules from HA; null when HA has no schedule helpers. */
+    var schedules by mutableStateOf<List<Schedule>?>(null)
+        private set
+
+    /** First free schedule slot, or null when all are used. */
+    var freeSlot by mutableStateOf<Int?>(null)
+        private set
+
+    /** True while the schedule list is shown. */
+    var showSchedules by mutableStateOf(false)
+        private set
+
+    /** The schedule being edited or created; null when the editor is closed. */
+    var editing by mutableStateOf<Schedule?>(null)
+        private set
+
+    /** True while a schedule change is written to HA. */
+    var scheduleBusy by mutableStateOf(false)
+        private set
+
+    /** Error of the last schedule change, shown on the schedule screens. */
+    var scheduleError by mutableStateOf<HaError?>(null)
         private set
 
     /** True while the wake-up request is being sent. */
@@ -145,6 +172,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     client = candidate
                     entities = found
                     vehicle = VehicleState.from(states, found)
+                    applySchedules(states)
                     connectionError = null
                     null
                 }
@@ -171,11 +199,84 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val e = entities ?: VehicleEntities.discover(states) ?: throw HaError.NoVehicle
             entities = e
             vehicle = VehicleState.from(states, e)
+            applySchedules(states)
             connectionError = null
         } catch (e: HaError) {
             connectionError = e
         } finally {
             refreshLock.unlock()
+        }
+    }
+
+    private fun applySchedules(states: Map<String, HaState>) {
+        if (Schedule.supported(states)) {
+            schedules = Schedule.from(states)
+            freeSlot = Schedule.freeSlot(states)
+        } else {
+            schedules = null
+            freeSlot = null
+        }
+    }
+
+    // ---- Schedules ------------------------------------------------------------------------
+
+    fun openSchedules() {
+        scheduleError = null
+        showSchedules = true
+    }
+
+    fun closeSchedules() {
+        if (editing != null) {
+            editing = null
+            scheduleError = null
+        } else {
+            showSchedules = false
+        }
+    }
+
+    fun newSchedule() {
+        val slot = freeSlot ?: return
+        scheduleError = null
+        editing = Schedule(
+            slot = slot,
+            name = "",
+            departure = java.time.LocalTime.of(7, 15),
+            days = Schedule.DAY_KEYS.keys.take(5).toSet(),
+            once = false,
+            active = true,
+        )
+    }
+
+    fun editSchedule(s: Schedule) {
+        scheduleError = null
+        editing = s
+    }
+
+    fun saveSchedule(s: Schedule) = writeSchedule(closeEditor = true) { it.save(s) }
+
+    fun setScheduleActive(s: Schedule, active: Boolean) {
+        schedules = schedules?.map { if (it.slot == s.slot) it.copy(active = active) else it }
+        writeSchedule(closeEditor = false) { it.setActive(s.slot, active) }
+    }
+
+    fun deleteSchedule(s: Schedule) = writeSchedule(closeEditor = true) { it.remove(s.slot) }
+
+    private fun writeSchedule(closeEditor: Boolean, block: suspend (ScheduleWriter) -> Unit) {
+        val c = client ?: return
+        if (scheduleBusy) return
+        scheduleBusy = true
+        scheduleError = null
+        viewModelScope.launch {
+            try {
+                block(ScheduleWriter(c))
+                if (closeEditor) editing = null
+                delay(800)
+            } catch (e: HaError) {
+                scheduleError = e
+            } finally {
+                scheduleBusy = false
+                refresh()
+            }
         }
     }
 

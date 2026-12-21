@@ -76,6 +76,7 @@ fun StartScreen(
     onSettings: () -> Unit,
     onAction: (Action) -> Unit,
     onUnlockRequest: () -> Unit,
+    onSchedules: () -> Unit,
 ) {
     val v = ui.vehicle
     val online = ui.error == null && v != null
@@ -96,7 +97,7 @@ fun StartScreen(
                 Text(stringResource(R.string.remote_disabled), style = MaterialTheme.typography.bodyLarge, color = AppColors.StatusError)
             }
             TileGrid(v, ui, enabled = online && v.remoteEnabled, onAction, onUnlockRequest)
-            v.nextClimate?.let { NextClimateRow(it) }
+            NextClimateRow(v.nextClimate, onSchedules)
         }
         Spacer(Modifier.height(8.dp))
         ConnectionLine(ui.error, v != null)
@@ -503,8 +504,8 @@ private fun ToggleIndicator(on: Boolean, dimmed: Boolean) {
 }
 
 @Composable
-private fun NextClimateRow(text: String) {
-    Surface(shape = RoundedCornerShape(16.dp), color = AppColors.Surface, border = BorderStroke(1.dp, AppColors.Border)) {
+private fun NextClimateRow(text: String?, onClick: () -> Unit) {
+    Surface(onClick = onClick, shape = RoundedCornerShape(16.dp), color = AppColors.Surface, border = BorderStroke(1.dp, AppColors.Border)) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -512,9 +513,14 @@ private fun NextClimateRow(text: String) {
         ) {
             Icon(painterResource(R.drawable.ms_schedule), contentDescription = null, tint = AppColors.TextMuted, modifier = Modifier.size(22.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.next_climate), style = MaterialTheme.typography.bodyMedium, color = AppColors.Text)
-                Text(text, style = MaterialTheme.typography.bodySmall, color = AppColors.TextMuted)
+                Text(stringResource(R.string.sched_title), style = MaterialTheme.typography.bodyMedium, color = AppColors.Text)
+                Text(
+                    text?.let { stringResource(R.string.next_climate) + ": " + it } ?: stringResource(R.string.sched_open),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = AppColors.TextMuted,
+                )
             }
+            Icon(painterResource(R.drawable.ms_chevron_right), contentDescription = null, tint = AppColors.TextMuted, modifier = Modifier.size(22.dp))
         }
     }
 }

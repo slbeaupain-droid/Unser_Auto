@@ -107,4 +107,40 @@
 
     <string name="lan_title">Allow home network access</string>
     <string name="lan_body">The app needs permission for devices on the local network, otherwise it cannot reach Home Assistant. Tap Open settings, then Permissions, Nearby devices, and allow access.</string>
+
+    <string name="sched_title">Schedules</string>
+    <string name="sched_open">Manage schedules</string>
+    <string name="sched_none">No schedule yet.</string>
+    <string name="sched_new">New schedule</string>
+    <string name="sched_full">All 4 slots are used. Delete a schedule to add a new one.</string>
+    <string name="sched_unsupported">The schedule helpers are missing in Home Assistant (package vorklimatisierung).</string>
+    <string name="sched_times">Departure %1$s · starts %2$s</string>
+    <string name="sched_lead_hint">The car starts climate control 30 minutes before departure.</string>
+    <string name="sched_edit_title">Edit schedule</string>
+    <string name="sched_name">Label</string>
+    <string name="sched_name_default">Departure</string>
+    <string name="sched_departure">Departure</string>
+    <string name="sched_starts">Climate control starts at %1$s</string>
+    <string name="sched_days">Days</string>
+    <string name="sched_once">Only once</string>
+    <string name="sched_once_sub">Switches itself off afterwards</string>
+    <string name="sched_active">On</string>
+    <string name="sched_delete">Delete schedule</string>
+    <string name="sched_need_day">Please pick at least one day.</string>
+    <string name="sched_error">That did not work. Check the connection and try again.</string>
+    <string name="sched_error_rights">Home Assistant does not allow this change. May the user \"Auto-App\" change the schedule helpers?</string>
+    <string name="sched_every_day">Every day</string>
+    <string name="sched_weekdays">Mon–Fri</string>
+    <string name="sched_weekend">Weekend</string>
+    <string name="sched_once_label">once</string>
+    <string name="sched_paused">Off</string>
+    <string name="action_back">Back</string>
+    <string name="action_ok">OK</string>
+    <string name="day_mo">Mo</string>
+    <string name="day_di">Tu</string>
+    <string name="day_mi">We</string>
+    <string name="day_do">Th</string>
+    <string name="day_fr">Fr</string>
+    <string name="day_sa">Sa</string>
+    <string name="day_so">Su</string>
 </resources>

@@ -107,4 +107,40 @@
 
     <string name="lan_title">Zugriff aufs Heimnetz erlauben</string>
     <string name="lan_body">Die App braucht die Erlaubnis für Geräte im lokalen Netzwerk, sonst erreicht sie Home Assistant nicht. Tippe auf Einstellungen öffnen, dann Berechtigungen, Geräte in der Nähe, und erlaube den Zugriff.</string>
+
+    <string name="sched_title">Zeitpläne</string>
+    <string name="sched_open">Zeitpläne verwalten</string>
+    <string name="sched_none">Noch kein Zeitplan angelegt.</string>
+    <string name="sched_new">Neuer Zeitplan</string>
+    <string name="sched_full">Alle 4 Plätze sind belegt. Lösche einen Zeitplan, um einen neuen anzulegen.</string>
+    <string name="sched_unsupported">In Home Assistant fehlen die Zeitplan-Helfer (Paket vorklimatisierung).</string>
+    <string name="sched_times">Abfahrt %1$s · startet %2$s</string>
+    <string name="sched_lead_hint">Das Auto startet die Klimatisierung 30 Minuten vor der Abfahrt.</string>
+    <string name="sched_edit_title">Zeitplan bearbeiten</string>
+    <string name="sched_name">Bezeichnung</string>
+    <string name="sched_name_default">Abfahrt</string>
+    <string name="sched_departure">Abfahrt</string>
+    <string name="sched_starts">Klimatisierung startet um %1$s</string>
+    <string name="sched_days">Tage</string>
+    <string name="sched_once">Nur einmal</string>
+    <string name="sched_once_sub">Schaltet sich danach selbst aus</string>
+    <string name="sched_active">Eingeschaltet</string>
+    <string name="sched_delete">Zeitplan löschen</string>
+    <string name="sched_need_day">Bitte mindestens einen Tag auswählen.</string>
+    <string name="sched_error">Das hat nicht geklappt. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="sched_error_rights">Home Assistant erlaubt diese Änderung nicht. Darf der Benutzer „Auto-App“ die Zeitplan-Helfer ändern?</string>
+    <string name="sched_every_day">Täglich</string>
+    <string name="sched_weekdays">Mo–Fr</string>
+    <string name="sched_weekend">Wochenende</string>
+    <string name="sched_once_label">einmalig</string>
+    <string name="sched_paused">Aus</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_ok">OK</string>
+    <string name="day_mo">Mo</string>
+    <string name="day_di">Di</string>
+    <string name="day_mi">Mi</string>
+    <string name="day_do">Do</string>
+    <string name="day_fr">Fr</string>
+    <string name="day_sa">Sa</string>
+    <string name="day_so">So</string>
 </resources>
