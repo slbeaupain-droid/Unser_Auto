@@ -25,6 +25,16 @@ class SecureStore(context: Context) {
         get() = prefs.getString(KEY_NAME, null)
         set(value) = prefs.edit().putString(KEY_NAME, value?.trim()?.take(30)).apply()
 
+    /** Name of the chosen accent color (not secret). */
+    var accent: String?
+        get() = prefs.getString(KEY_ACCENT, null)
+        set(value) = prefs.edit().putString(KEY_ACCENT, value).apply()
+
+    /** When the car was last woken up from this phone, epoch millis; used for the 5-minute lock. */
+    var lastWakeMillis: Long
+        get() = prefs.getLong(KEY_WAKE, 0L)
+        set(value) = prefs.edit().putLong(KEY_WAKE, value).apply()
+
     fun load(): Connection? {
         val url = prefs.getString(KEY_URL, null) ?: return null
         val blob = prefs.getString(KEY_TOKEN, null) ?: return null
@@ -85,5 +95,7 @@ class SecureStore(context: Context) {
         const val KEY_URL = "base_url"
         const val KEY_TOKEN = "token"
         const val KEY_NAME = "vehicle_name"
+        const val KEY_ACCENT = "accent"
+        const val KEY_WAKE = "last_wake"
     }
 }

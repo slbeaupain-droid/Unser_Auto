@@ -93,4 +93,15 @@
     <string name="setup_err_cleartext">Without encryption, the app only allows the address 192.168.188.142.</string>
     <string name="setup_err_vehicle">No car was found in Home Assistant. Is the Stellantis Vehicles integration set up?</string>
     <string name="setup_err_response">Home Assistant answered unexpectedly. Please try again later.</string>
+
+    <string name="wake_action">Wake the car and fetch new data</string>
+    <string name="wake_running">Waking the car</string>
+    <string name="wake_locked">New data available again in %1$d min</string>
+    <string name="setup_color">App color</string>
+    <string name="color_petrol">Petrol</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_copper">Copper</string>
+    <string name="color_green">Green</string>
+    <string name="color_red">Red</string>
+    <string name="color_white">White</string>
 </resources>

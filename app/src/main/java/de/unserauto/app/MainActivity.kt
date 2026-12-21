@@ -21,6 +21,7 @@ import de.unserauto.app.ui.SetupScreen
 import de.unserauto.app.ui.StartScreen
 import de.unserauto.app.ui.StartUi
 import de.unserauto.app.ui.UnlockSheet
+import de.unserauto.app.ui.theme.AppColors
 import de.unserauto.app.ui.theme.UnserAutoTheme
 import java.time.Instant
 import kotlinx.coroutines.delay
@@ -47,6 +48,8 @@ private fun App(vm: AppViewModel = viewModel()) {
             onConnect = vm::connect,
             onCancel = vm::closeSettings,
             onDisconnect = vm::disconnect,
+            accent = AppColors.accentChoice,
+            onAccentChange = vm::setAccent,
         )
         return
     }
@@ -80,8 +83,11 @@ private fun App(vm: AppViewModel = viewModel()) {
             error = vm.connectionError,
             command = vm.command,
             now = now,
+            waking = vm.waking,
+            wakeLockMinutes = vm.wakeLockMinutesLeft(now.toEpochMilli()),
         ),
         onRefresh = vm::refreshNow,
+        onWake = vm::wake,
         onSettings = vm::openSettings,
         onAction = vm::send,
         onUnlockRequest = { confirmUnlock = true },

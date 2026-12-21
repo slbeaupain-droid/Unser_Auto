@@ -64,12 +64,15 @@ data class StartUi(
     val error: HaError?,
     val command: CommandPhase?,
     val now: Instant,
+    val waking: Boolean,
+    val wakeLockMinutes: Int,
 )
 
 @Composable
 fun StartScreen(
     ui: StartUi,
     onRefresh: () -> Unit,
+    onWake: () -> Unit,
     onSettings: () -> Unit,
     onAction: (Action) -> Unit,
     onUnlockRequest: () -> Unit,
@@ -85,7 +88,7 @@ fun StartScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Header(ui.name, v?.minutesSinceData(ui.now), onRefresh, onSettings)
+        Header(ui.name, v?.minutesSinceData(ui.now), ui.waking, ui.wakeLockMinutes, canWake = online, onWake, onSettings)
         ui.error?.let { ErrorCard(it, onRefresh, onSettings) }
         if (v != null) {
             BatteryCard(v, dimmed = !online)
@@ -101,7 +104,15 @@ fun StartScreen(
 }
 
 @Composable
-private fun Header(name: String?, minutesAgo: Long?, onRefresh: () -> Unit, onSettings: () -> Unit) {
+private fun Header(
+    name: String?,
+    minutesAgo: Long?,
+    waking: Boolean,
+    wakeLockMinutes: Int,
+    canWake: Boolean,
+    onWake: () -> Unit,
+    onSettings: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -122,23 +133,41 @@ private fun Header(name: String?, minutesAgo: Long?, onRefresh: () -> Unit, onSe
                 style = MaterialTheme.typography.bodySmall,
                 color = AppColors.TextMuted,
             )
+            when {
+                waking -> Text(stringResource(R.string.wake_running), style = MaterialTheme.typography.bodySmall, color = AppColors.Accent)
+                wakeLockMinutes > 0 -> Text(
+                    stringResource(R.string.wake_locked, wakeLockMinutes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = AppColors.TextMuted,
+                )
+            }
         }
-        RoundIconButton(R.drawable.ms_refresh, stringResource(R.string.action_refresh), onRefresh)
+        RoundIconButton(
+            R.drawable.ms_refresh,
+            stringResource(R.string.wake_action),
+            enabled = canWake && !waking && wakeLockMinutes == 0,
+            onClick = onWake,
+        )
         Spacer(Modifier.width(8.dp))
-        RoundIconButton(R.drawable.ms_settings, stringResource(R.string.action_settings), onSettings)
+        RoundIconButton(R.drawable.ms_settings, stringResource(R.string.action_settings), onClick = onSettings)
     }
 }
 
 @Composable
-private fun RoundIconButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+private fun RoundIconButton(@DrawableRes icon: Int, label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Surface(
         shape = CircleShape,
         color = AppColors.Surface,
         border = BorderStroke(1.dp, AppColors.Border),
         modifier = Modifier.size(44.dp),
     ) {
-        IconButton(onClick = onClick) {
-            Icon(painterResource(icon), contentDescription = label, tint = AppColors.Text, modifier = Modifier.size(22.dp))
+        IconButton(onClick = onClick, enabled = enabled) {
+            Icon(
+                painterResource(icon),
+                contentDescription = label,
+                tint = if (enabled) AppColors.Text else AppColors.TextDisabled,
+                modifier = Modifier.size(22.dp),
+            )
         }
     }
 }

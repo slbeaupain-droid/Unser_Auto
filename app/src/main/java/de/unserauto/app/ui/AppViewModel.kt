@@ -11,6 +11,8 @@ import de.unserauto.app.data.HaError
 import de.unserauto.app.data.SecureStore
 import de.unserauto.app.data.VehicleEntities
 import de.unserauto.app.data.VehicleState
+import de.unserauto.app.ui.theme.AccentChoice
+import de.unserauto.app.ui.theme.AppColors
 import java.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -74,7 +76,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var command by mutableStateOf<CommandPhase?>(null)
         private set
 
+    /** True while the wake-up request is being sent. */
+    var waking by mutableStateOf(false)
+        private set
+
+    /** Epoch millis of the last wake-up from this phone (persisted, so a restart does not reset the lock). */
+    var lastWakeMillis by mutableStateOf(store.lastWakeMillis)
+        private set
+
     init {
+        AppColors.accentChoice = AccentChoice.entries.firstOrNull { it.name == store.accent } ?: AccentChoice.PETROL
         val saved = store.load()
         if (saved == null) {
             setup = SetupForm(url = DEFAULT_URL, name = store.vehicleName.orEmpty(), hasStoredToken = false)
@@ -142,6 +153,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             setup = if (error == null) null else setup?.copy(busy = false, error = error)
         }
+    }
+
+    fun setAccent(choice: AccentChoice) {
+        AppColors.accentChoice = choice
+        store.accent = choice.name
     }
 
     // ---- Status ---------------------------------------------------------------------------
@@ -217,6 +233,43 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Minutes until the refresh button may wake the car again, or 0 if it may now. */
+    fun wakeLockMinutesLeft(nowMillis: Long): Int {
+        val left = lastWakeMillis + WAKE_LOCK_MS - nowMillis
+        return if (left <= 0) 0 else ((left + 59_999) / 60_000).toInt()
+    }
+
+    /**
+     * Wakes the car so it sends fresh data. Allowed once every 5 minutes: Stellantis blocks
+     * remote access when a car is woken too often (the integration allows 6 per 20 minutes).
+     */
+    fun wake() {
+        val c = client ?: return
+        val e = entities ?: return
+        if (waking || wakeLockMinutesLeft(System.currentTimeMillis()) > 0) return
+        if (vehicle?.available?.contains(e.wake) != true) {
+            refreshNow()
+            return
+        }
+        waking = true
+        viewModelScope.launch {
+            try {
+                c.callService("button", "press", e.wake)
+                val now = System.currentTimeMillis()
+                lastWakeMillis = now
+                store.lastWakeMillis = now
+                delay(15_000)
+                refresh()
+                delay(30_000)
+                refresh()
+            } catch (err: HaError) {
+                connectionError = err
+            } finally {
+                waking = false
+            }
+        }
+    }
+
     /** Clears a finished command after it has been shown for a while. */
     fun expireFinishedCommand(now: Instant) {
         val at = when (val c = command) {
@@ -240,6 +293,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private const val COMMAND_POLL_MS = 4_000L
         private const val COMMAND_TIMEOUT_MS = 180_000L
         private const val RESULT_VISIBLE_SECONDS = 20L
-        const val REFRESH_INTERVAL_MS = 45_000L
+        const val REFRESH_INTERVAL_MS = 60_000L
+        const val WAKE_LOCK_MS = 5 * 60_000L
     }
 }

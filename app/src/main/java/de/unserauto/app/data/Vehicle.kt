@@ -29,6 +29,7 @@ class VehicleEntities(private val prefix: String) {
     val chargeLimitOn = "button.${prefix}_charge_limit_80_on"
     val chargeLimitOff = "button.${prefix}_charge_limit_80_off"
     val lights = "button.${prefix}_standlicht"
+    val wake = "button.${prefix}_aufwecken"
 
     companion object {
         private const val LOCK_SUFFIX = "_turen_verriegeln"
@@ -74,7 +75,7 @@ data class VehicleState(
             fun bool(id: String) = when (st(id)) { "on" -> true; "off" -> false; else -> null }
             fun number(id: String) = st(id)?.toDoubleOrNull()
 
-            val buttons = listOf(e.climateStart, e.climateStop, e.lock, e.unlock, e.chargeLimitOn, e.chargeLimitOff, e.lights)
+            val buttons = listOf(e.climateStart, e.climateStop, e.lock, e.unlock, e.chargeLimitOn, e.chargeLimitOff, e.lights, e.wake)
             val climateOn = bool(e.climate)
             return VehicleState(
                 batteryPercent = number(e.battery)?.let { Math.round(it).toInt() }?.coerceIn(0, 100),

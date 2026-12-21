@@ -39,7 +39,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import de.unserauto.app.R
+import de.unserauto.app.ui.theme.AccentChoice
 import de.unserauto.app.ui.theme.AppColors
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 
 @Composable
 fun SetupScreen(
@@ -48,6 +57,8 @@ fun SetupScreen(
     onConnect: (url: String, token: String, name: String) -> Unit,
     onCancel: () -> Unit,
     onDisconnect: () -> Unit,
+    accent: AccentChoice,
+    onAccentChange: (AccentChoice) -> Unit,
 ) {
     var url by rememberSaveable { mutableStateOf(form.url) }
     var name by rememberSaveable { mutableStateOf(form.name) }
@@ -96,6 +107,8 @@ fun SetupScreen(
             label = stringResource(R.string.setup_name),
             keyboardType = KeyboardType.Text,
         )
+
+        ColorPicker(accent, onAccentChange)
 
         form.error?.let { error ->
             Text(
@@ -170,6 +183,39 @@ private fun Field(
         ),
         modifier = Modifier.fillMaxWidth(),
     )
+}
+
+@Composable
+private fun ColorPicker(selected: AccentChoice, onSelect: (AccentChoice) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(stringResource(R.string.setup_color), style = MaterialTheme.typography.bodyMedium, color = AppColors.Text)
+        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.SpaceBetween) {
+            AccentChoice.entries.forEach { choice ->
+                val label = stringResource(choice.label())
+                val isSelected = choice == selected
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .border(2.dp, if (isSelected) AppColors.Text else androidx.compose.ui.graphics.Color.Transparent, CircleShape)
+                        .padding(5.dp)
+                        .clip(CircleShape)
+                        .background(choice.accent)
+                        .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(choice) })
+                        .semantics { contentDescription = label },
+                )
+            }
+        }
+    }
+}
+
+private fun AccentChoice.label(): Int = when (this) {
+    AccentChoice.PETROL -> R.string.color_petrol
+    AccentChoice.YELLOW -> R.string.color_yellow
+    AccentChoice.COPPER -> R.string.color_copper
+    AccentChoice.GREEN -> R.string.color_green
+    AccentChoice.RED -> R.string.color_red
+    AccentChoice.WHITE -> R.string.color_white
 }
 
 private fun SetupError.message(): Int = when (this) {
