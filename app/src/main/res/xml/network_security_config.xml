@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext HTTP is blocked everywhere except for the household's Home Assistant in the
+  home network. This is a documented, time-limited exception to rule R1 (see Grandland.md,
+  section 3a): on the road the connection runs inside WireGuard. Replace with TLS and
+  certificate pinning before the app is published for other users.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.188.142</domain>
+    </domain-config>
+</network-security-config>

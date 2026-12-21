@@ -128,6 +128,20 @@ Ziel: Login, Token, ein einziger Befehl – komplett auf dem Gerät.
   - Schritt 3: Direkte Opel-Verbindung als austauschbares Modul, erst wenn die Rechtsfragen geklärt sind.
 - **Design** freigegeben, siehe `docs/design.md`.
 - **Zeitpläne für die Klimatisierung** laufen in HA, nicht im Fahrzeug. Die Integration kann die Zeitprogramme im Fahrzeug nicht ändern.
+  - Die App nutzt die vorhandenen HA-Helfer aus `packages/vorklimatisierung.yaml` (siehe `docs/ha-antwort-app-verbindung.md`, Abschnitt 4). Gespeichert wird die **Abfahrtszeit**, HA startet 30 Minuten vorher.
+
+### Ausnahme von R1: unverschlüsseltes HTTP im Heimnetz (2026-12-21)
+
+- **Was:** Die App darf `http://192.168.188.142:8123` (HA auf paulmini) ohne TLS ansprechen. Für jede andere Adresse bleibt Klartext gesperrt (Android `network_security_config`).
+- **Warum:** HA spricht nur HTTP. Unterwegs verschlüsselt WireGuard die Verbindung. Zu Hause sind im Haupt-WLAN nur vertraute Geräte, Gäste nutzen das Gäste-WLAN. Simon hat das Restrisiko (Mitlesen des Tokens im Haupt-WLAN) bewusst akzeptiert.
+- **Absicherung:** eigener HA-Benutzer „Auto-App“ ohne Admin-Rechte, ein Token pro Handy, das sich einzeln löschen lässt.
+- **Befristet:** **Vor einer Veröffentlichung für andere Nutzer** bekommt die App TLS mit Zertifikats-Pinning. Dafür braucht HA einen verschlüsselten Zugang, z. B. einen Reverse Proxy auf einem eigenen Port. Bis dahin ist die App nur für Simons Haushalt gedacht.
+
+### Abweichungen vom Design (2026-12-21, von Simon bestätigt)
+
+- Statt Innentemperatur wird die **Außentemperatur** angezeigt. HA liefert keine Innentemperatur.
+- Die Restzeit der Klimatisierung zählt die App selbst: **30-Minuten-Timer** ab dem Start.
+- Zeitpläne zeigen die Abfahrtszeit und die Startzeit („Abfahrt 7:15 · startet 6:45“).
 
 ## 4. Arbeitsweise für Claude Code
 - Vor jeder Aufgabe: Ist eine der Regeln R1–R5 betroffen? Wenn ja, das im Plan/PR benennen.

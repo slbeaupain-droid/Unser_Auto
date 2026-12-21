@@ -2,22 +2,27 @@
 <resources>
     <string name="app_name">Unser Auto</string>
     <string name="default_vehicle_name">Unser Auto</string>
-    <string name="updated_minutes_ago">Aktualisiert vor %1$d Min.</string>
+    <string name="updated_minutes_ago">Daten vom Auto: vor %1$d Min.</string>
+    <string name="updated_just_now">Daten vom Auto: gerade eben</string>
+    <string name="updated_unknown">Noch keine Daten</string>
     <string name="action_refresh">Aktualisieren</string>
     <string name="action_settings">Einstellungen</string>
 
     <string name="battery">Akku</string>
     <string name="range">Reichweite</string>
     <string name="range_value">%1$d km</string>
+    <string name="value_unknown">–</string>
     <string name="status_locked">Verriegelt</string>
     <string name="status_unlocked">Offen</string>
-    <string name="status_inside_temp">Innen %1$d °C</string>
+    <string name="status_outside_temp">Außen %1$s °C</string>
     <string name="status_plugged">Eingesteckt</string>
+    <string name="status_charging">Lädt</string>
     <string name="status_not_plugged">Nicht eingesteckt</string>
 
     <string name="tile_climate">Klimatisieren</string>
     <string name="tile_climate_running">Läuft · noch %1$d Min.</string>
-    <string name="tile_climate_ready">Bereit</string>
+    <string name="tile_climate_done">Fertig · Auto ist temperiert</string>
+    <string name="tile_climate_ready">Tippen zum Starten</string>
     <string name="tile_unlock">Entriegeln</string>
     <string name="tile_unlock_sub">Ist verriegelt</string>
     <string name="tile_lock">Verriegeln</string>
@@ -27,8 +32,65 @@
     <string name="tile_charge_limit_off">Ausgeschaltet</string>
     <string name="tile_lights">Licht</string>
     <string name="tile_lights_sub">Auto im Parkhaus finden</string>
+    <string name="tile_unavailable">Gerade nicht verfügbar</string>
+
+    <string name="cmd_sending">Wird gesendet</string>
+    <string name="cmd_wait_climate_start">Wird gestartet</string>
+    <string name="cmd_wait_climate_stop">Wird gestoppt</string>
+    <string name="cmd_wait_lock">Wird verriegelt</string>
+    <string name="cmd_wait_unlock">Wird entriegelt</string>
+    <string name="cmd_wait_limit_on">Wird eingeschaltet</string>
+    <string name="cmd_wait_limit_off">Wird ausgeschaltet</string>
+    <string name="cmd_wait_lights">Licht wird eingeschaltet</string>
+    <string name="cmd_ok_climate_start">Gestartet</string>
+    <string name="cmd_ok_climate_stop">Gestoppt</string>
+    <string name="cmd_ok_lock">Verriegelt</string>
+    <string name="cmd_ok_unlock">Entriegelt</string>
+    <string name="cmd_ok_limit_on">Eingeschaltet</string>
+    <string name="cmd_ok_limit_off">Ausgeschaltet</string>
+    <string name="cmd_ok_lights">Licht ist an</string>
+    <string name="cmd_failed">Fehlgeschlagen · bitte später erneut versuchen</string>
+    <string name="cmd_failed_unauthorized">Fehlgeschlagen · Zugangsschlüssel ungültig</string>
+    <string name="cmd_failed_unreachable">Fehlgeschlagen · keine Verbindung nach Hause</string>
 
     <string name="next_climate">Nächste Klimatisierung</string>
     <string name="connected_home">Verbunden mit Home Assistant</string>
-    <string name="preview_notice">Vorschau mit Beispielwerten · noch nicht verbunden</string>
+    <string name="connecting_home">Verbindung wird aufgebaut</string>
+    <string name="remote_disabled">Fernbefehle sind in Home Assistant gerade gesperrt.</string>
+
+    <string name="error_offline_title">Keine Verbindung nach Hause</string>
+    <string name="error_offline_body">Das Handy erreicht Home Assistant gerade nicht. Befehle sind deshalb nicht möglich.</string>
+    <string name="error_offline_hint">Prüfe, ob in der WireGuard-App die Verbindung eingeschaltet ist, und versuche es dann erneut.</string>
+    <string name="error_unauthorized_title">Zugang abgelehnt</string>
+    <string name="error_unauthorized_body">Home Assistant kennt diesen Zugangsschlüssel nicht mehr. Lege in Home Assistant einen neuen an und trage ihn in den Einstellungen ein.</string>
+    <string name="error_generic_title">Home Assistant antwortet nicht wie erwartet</string>
+    <string name="error_generic_body">Versuche es gleich noch einmal. Wenn es bleibt, prüfe Home Assistant und die Integration Stellantis Vehicles.</string>
+    <string name="action_retry">Erneut versuchen</string>
+    <string name="action_open_settings">Einstellungen öffnen</string>
+    <string name="not_connected">Nicht verbunden</string>
+
+    <string name="unlock_title">Auto entriegeln?</string>
+    <string name="unlock_body">Alle Türen werden entriegelt. Das Auto steht dann offen, bis es wieder verriegelt wird.</string>
+    <string name="unlock_confirm">Entriegeln</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <string name="setup_title">Mit Home Assistant verbinden</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="setup_intro">Die App spricht nur mit deinem eigenen Home Assistant. Unterwegs muss dafür WireGuard eingeschaltet sein.</string>
+    <string name="setup_url">Adresse von Home Assistant</string>
+    <string name="setup_token">Zugangsschlüssel (Token)</string>
+    <string name="setup_token_hint">In Home Assistant als Benutzer „Auto-App“ anmelden, dann Profil, Sicherheit, Langlebige Zugriffstoken. Den Schlüssel hier einfügen.</string>
+    <string name="setup_token_keep">Leer lassen, um den gespeicherten Schlüssel zu behalten.</string>
+    <string name="setup_name">Name des Autos</string>
+    <string name="setup_connect">Verbinden</string>
+    <string name="setup_save">Speichern</string>
+    <string name="setup_disconnect">Verbindung trennen</string>
+    <string name="setup_privacy">Der Schlüssel wird verschlüsselt nur auf diesem Handy gespeichert und nie an andere gesendet. Die App sammelt keine Daten.</string>
+    <string name="setup_err_url">Die Adresse sieht nicht richtig aus. Beispiel: http://192.168.188.142:8123</string>
+    <string name="setup_err_token">Bitte den Zugangsschlüssel einfügen.</string>
+    <string name="setup_err_unauthorized">Home Assistant hat den Schlüssel abgelehnt. Prüfe, ob er vollständig eingefügt ist.</string>
+    <string name="setup_err_unreachable">Home Assistant ist nicht erreichbar. Bist du im Heimnetz oder ist WireGuard eingeschaltet?</string>
+    <string name="setup_err_cleartext">Ohne Verschlüsselung erlaubt die App nur die Adresse 192.168.188.142.</string>
+    <string name="setup_err_vehicle">In Home Assistant wurde kein Auto gefunden. Ist die Integration Stellantis Vehicles eingerichtet?</string>
+    <string name="setup_err_response">Home Assistant hat unerwartet geantwortet. Bitte später erneut versuchen.</string>
 </resources>

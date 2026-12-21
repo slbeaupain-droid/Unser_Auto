@@ -2,22 +2,27 @@
 <resources>
     <string name="app_name">Our Car</string>
     <string name="default_vehicle_name">Our car</string>
-    <string name="updated_minutes_ago">Updated %1$d min ago</string>
+    <string name="updated_minutes_ago">Car data: %1$d min ago</string>
+    <string name="updated_just_now">Car data: just now</string>
+    <string name="updated_unknown">No data yet</string>
     <string name="action_refresh">Refresh</string>
     <string name="action_settings">Settings</string>
 
     <string name="battery">Battery</string>
     <string name="range">Range</string>
     <string name="range_value">%1$d km</string>
+    <string name="value_unknown">–</string>
     <string name="status_locked">Locked</string>
     <string name="status_unlocked">Unlocked</string>
-    <string name="status_inside_temp">Inside %1$d °C</string>
+    <string name="status_outside_temp">Outside %1$s °C</string>
     <string name="status_plugged">Plugged in</string>
+    <string name="status_charging">Charging</string>
     <string name="status_not_plugged">Not plugged in</string>
 
     <string name="tile_climate">Climate</string>
     <string name="tile_climate_running">Running · %1$d min left</string>
-    <string name="tile_climate_ready">Ready</string>
+    <string name="tile_climate_done">Done · car is ready</string>
+    <string name="tile_climate_ready">Tap to start</string>
     <string name="tile_unlock">Unlock</string>
     <string name="tile_unlock_sub">Currently locked</string>
     <string name="tile_lock">Lock</string>
@@ -27,8 +32,65 @@
     <string name="tile_charge_limit_off">Off</string>
     <string name="tile_lights">Lights</string>
     <string name="tile_lights_sub">Find the car</string>
+    <string name="tile_unavailable">Not available right now</string>
+
+    <string name="cmd_sending">Sending</string>
+    <string name="cmd_wait_climate_start">Starting</string>
+    <string name="cmd_wait_climate_stop">Stopping</string>
+    <string name="cmd_wait_lock">Locking</string>
+    <string name="cmd_wait_unlock">Unlocking</string>
+    <string name="cmd_wait_limit_on">Turning on</string>
+    <string name="cmd_wait_limit_off">Turning off</string>
+    <string name="cmd_wait_lights">Turning lights on</string>
+    <string name="cmd_ok_climate_start">Started</string>
+    <string name="cmd_ok_climate_stop">Stopped</string>
+    <string name="cmd_ok_lock">Locked</string>
+    <string name="cmd_ok_unlock">Unlocked</string>
+    <string name="cmd_ok_limit_on">On</string>
+    <string name="cmd_ok_limit_off">Off</string>
+    <string name="cmd_ok_lights">Lights are on</string>
+    <string name="cmd_failed">Failed · please try again later</string>
+    <string name="cmd_failed_unauthorized">Failed · access key invalid</string>
+    <string name="cmd_failed_unreachable">Failed · no connection to home</string>
 
     <string name="next_climate">Next climate session</string>
     <string name="connected_home">Connected to Home Assistant</string>
-    <string name="preview_notice">Preview with sample values · not connected yet</string>
+    <string name="connecting_home">Connecting</string>
+    <string name="remote_disabled">Remote commands are currently blocked in Home Assistant.</string>
+
+    <string name="error_offline_title">No connection to home</string>
+    <string name="error_offline_body">This phone cannot reach Home Assistant right now, so commands are not possible.</string>
+    <string name="error_offline_hint">Check that the connection is switched on in the WireGuard app, then try again.</string>
+    <string name="error_unauthorized_title">Access denied</string>
+    <string name="error_unauthorized_body">Home Assistant no longer accepts this access key. Create a new one in Home Assistant and enter it in the settings.</string>
+    <string name="error_generic_title">Home Assistant answered unexpectedly</string>
+    <string name="error_generic_body">Try again in a moment. If it persists, check Home Assistant and the Stellantis Vehicles integration.</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="not_connected">Not connected</string>
+
+    <string name="unlock_title">Unlock the car?</string>
+    <string name="unlock_body">All doors will be unlocked. The car stays open until it is locked again.</string>
+    <string name="unlock_confirm">Unlock</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="setup_title">Connect to Home Assistant</string>
+    <string name="settings_title">Settings</string>
+    <string name="setup_intro">The app only talks to your own Home Assistant. On the road, WireGuard has to be switched on.</string>
+    <string name="setup_url">Home Assistant address</string>
+    <string name="setup_token">Access key (token)</string>
+    <string name="setup_token_hint">Sign in to Home Assistant as the user \"Auto-App\", then Profile, Security, Long-lived access tokens. Paste the key here.</string>
+    <string name="setup_token_keep">Leave empty to keep the stored key.</string>
+    <string name="setup_name">Name of the car</string>
+    <string name="setup_connect">Connect</string>
+    <string name="setup_save">Save</string>
+    <string name="setup_disconnect">Disconnect</string>
+    <string name="setup_privacy">The key is stored encrypted on this phone only and never sent anywhere else. The app collects no data.</string>
+    <string name="setup_err_url">The address does not look right. Example: http://192.168.188.142:8123</string>
+    <string name="setup_err_token">Please paste the access key.</string>
+    <string name="setup_err_unauthorized">Home Assistant rejected the key. Check that it was pasted completely.</string>
+    <string name="setup_err_unreachable">Home Assistant cannot be reached. Are you at home, or is WireGuard switched on?</string>
+    <string name="setup_err_cleartext">Without encryption, the app only allows the address 192.168.188.142.</string>
+    <string name="setup_err_vehicle">No car was found in Home Assistant. Is the Stellantis Vehicles integration set up?</string>
+    <string name="setup_err_response">Home Assistant answered unexpectedly. Please try again later.</string>
 </resources>
