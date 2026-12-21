@@ -53,7 +53,6 @@ import de.unserauto.app.data.HaError
 import de.unserauto.app.data.VehicleState
 import de.unserauto.app.ui.theme.AppColors
 import java.time.Instant
-import java.util.Locale
 
 private val CardShape = RoundedCornerShape(20.dp)
 private val ChipShape = RoundedCornerShape(10.dp)
@@ -219,7 +218,7 @@ private fun BatteryCard(v: VehicleState, dimmed: Boolean) {
                     )
                 }
                 v.outsideTempC?.let { t ->
-                    StatusChip(R.drawable.ms_thermostat, stringResource(R.string.status_outside_temp, String.format(Locale.getDefault(), "%.0f", t)))
+                    StatusChip(R.drawable.ms_thermostat, stringResource(R.string.status_outside_temp, Math.round(t).toString()))
                 }
                 v.pluggedIn?.let { plugged ->
                     val text = when {
