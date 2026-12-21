@@ -37,7 +37,6 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
-import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -351,16 +350,6 @@ fun ScheduleEditScreen(
             text = {
                 TimePicker(
                     state = state,
-                    colors = TimePickerDefaults.colors(
-                        clockDialColor = AppColors.SurfaceRaised,
-                        selectorColor = AppColors.Accent,
-                        clockDialSelectedContentColor = AppColors.OnAccent,
-                        clockDialUnselectedContentColor = AppColors.Text,
-                        timeSelectorSelectedContainerColor = AppColors.Accent,
-                        timeSelectorSelectedContentColor = AppColors.OnAccent,
-                        timeSelectorUnselectedContainerColor = AppColors.SurfaceRaised,
-                        timeSelectorUnselectedContentColor = AppColors.Text,
-                    ),
                 )
             },
             confirmButton = {
