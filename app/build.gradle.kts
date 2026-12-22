@@ -16,7 +16,8 @@ android {
         applicationId = "de.unserauto.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
+        // CI passes its run number, so every build can be installed over the previous one.
+        versionCode = providers.environmentVariable("VERSION_CODE").orNull?.toIntOrNull() ?: 1
         versionName = "0.1.0"
     }
 
