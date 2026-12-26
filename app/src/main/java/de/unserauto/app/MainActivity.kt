@@ -33,6 +33,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.unserauto.app.R
 import de.unserauto.app.ui.Action
 import de.unserauto.app.ui.AppViewModel
+import de.unserauto.app.ui.FailureDialog
 import de.unserauto.app.ui.ScheduleEditScreen
 import de.unserauto.app.ui.ScheduleListScreen
 import de.unserauto.app.ui.SetupScreen
@@ -62,6 +63,7 @@ private const val LOCAL_NETWORK_SDK = 37
 private fun App(vm: AppViewModel = viewModel()) {
     LocalNetworkPermission(onGranted = vm::refreshNow)
     AppContent(vm)
+    vm.failure?.let { FailureDialog(it, onDismiss = vm::dismissFailure) }
 }
 
 @Composable

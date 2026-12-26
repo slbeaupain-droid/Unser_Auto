@@ -109,7 +109,13 @@ private fun TopBar(@StringRes title: Int, onBack: () -> Unit) {
 private fun ErrorText(error: HaError?) {
     if (error == null) return
     Text(
-        stringResource(if (error is HaError.Unauthorized) R.string.sched_error_rights else R.string.sched_error),
+        stringResource(
+            when (error) {
+                HaError.Unauthorized -> R.string.sched_error_rights
+                HaError.Unreachable -> R.string.sched_error
+                else -> R.string.sched_error_ha
+            },
+        ),
         style = MaterialTheme.typography.bodyLarge,
         color = AppColors.StatusError,
         modifier = Modifier.fillMaxWidth().background(AppColors.ErrorSurface, RoundedCornerShape(14.dp)).padding(14.dp),

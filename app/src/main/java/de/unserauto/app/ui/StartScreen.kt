@@ -179,6 +179,8 @@ private fun ErrorCard(error: HaError, onRetry: () -> Unit, onSettings: () -> Uni
     val (title, body) = when (error) {
         HaError.Unreachable -> R.string.error_offline_title to R.string.error_offline_body
         HaError.Unauthorized -> R.string.error_unauthorized_title to R.string.error_unauthorized_body
+        HaError.NoVehicle -> R.string.error_vehicle_title to R.string.setup_err_vehicle
+        HaError.CleartextBlocked -> R.string.error_offline_title to R.string.setup_err_cleartext
         else -> R.string.error_generic_title to R.string.error_generic_body
     }
     Surface(
@@ -306,15 +308,7 @@ private fun overrideFor(tile: Tile, command: CommandPhase?): TileOverride? {
         is CommandPhase.Sending -> TileOverride(R.string.cmd_sending, AppColors.TextMuted, busy = true)
         is CommandPhase.Waiting -> TileOverride(waitingText(command.action), AppColors.TextMuted, busy = true)
         is CommandPhase.Succeeded -> TileOverride(okText(command.action), AppColors.StatusOk, busy = false)
-        is CommandPhase.Failed -> TileOverride(
-            when (command.reason) {
-                HaError.Unauthorized -> R.string.cmd_failed_unauthorized
-                HaError.Unreachable -> R.string.cmd_failed_unreachable
-                else -> R.string.cmd_failed
-            },
-            AppColors.StatusError,
-            busy = false,
-        )
+        is CommandPhase.Failed -> TileOverride(R.string.cmd_failed, AppColors.StatusError, busy = false)
     }
 }
 
@@ -377,6 +371,7 @@ private fun TileGrid(
                 subtitle = climateSub,
                 active = climateOn,
                 available = enabled && !busy && climateAction in offered,
+                unavailableText = stringResource(unavailableText(climateAction, v, ui.error, busy)),
                 override = overrideFor(Tile.CLIMATE, ui.command),
                 onClick = { onAction(climateAction) },
                 modifier = Modifier.weight(1f),
@@ -387,6 +382,7 @@ private fun TileGrid(
                 subtitle = stringResource(if (locked) R.string.tile_unlock_sub else R.string.tile_lock_sub),
                 active = false,
                 available = enabled && !busy && doorAction in offered,
+                unavailableText = stringResource(unavailableText(doorAction, v, ui.error, busy)),
                 override = overrideFor(Tile.DOORS, ui.command),
                 onClick = { if (doorAction == Action.UNLOCK) onUnlockRequest() else onAction(Action.LOCK) },
                 modifier = Modifier.weight(1f),
@@ -400,6 +396,7 @@ private fun TileGrid(
                 active = false,
                 toggle = limitOn,
                 available = enabled && !busy && limitAction in offered,
+                unavailableText = stringResource(unavailableText(limitAction, v, ui.error, busy)),
                 override = overrideFor(Tile.CHARGE_LIMIT, ui.command),
                 onClick = { onAction(limitAction) },
                 modifier = Modifier.weight(1f),
@@ -410,12 +407,23 @@ private fun TileGrid(
                 subtitle = stringResource(R.string.tile_lights_sub),
                 active = false,
                 available = enabled && !busy && Action.LIGHTS in offered,
+                unavailableText = stringResource(unavailableText(Action.LIGHTS, v, ui.error, busy)),
                 override = overrideFor(Tile.LIGHTS, ui.command),
                 onClick = { onAction(Action.LIGHTS) },
                 modifier = Modifier.weight(1f),
             )
         }
     }
+}
+
+/** Why a tile cannot be used right now. */
+@StringRes
+private fun unavailableText(action: Action, v: VehicleState, error: HaError?, busy: Boolean): Int = when {
+    error != null -> R.string.tile_offline
+    !v.remoteEnabled -> R.string.tile_blocked
+    busy -> R.string.tile_busy
+    action == Action.CLIMATE_START && v.batteryPercent != null && v.batteryPercent <= 20 -> R.string.tile_battery_low
+    else -> R.string.tile_unavailable
 }
 
 /** Which actions HA currently offers (button not "unavailable"), by action. */
@@ -440,6 +448,7 @@ private fun ActionTile(
     subtitle: String,
     active: Boolean,
     available: Boolean,
+    unavailableText: String,
     override: TileOverride?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -462,7 +471,7 @@ private fun ActionTile(
         disabledLook -> AppColors.TextDisabled
         else -> AppColors.TextMuted
     }
-    val sub = override?.let { stringResource(it.text) } ?: if (disabledLook && !active) stringResource(R.string.tile_unavailable) else subtitle
+    val sub = override?.let { stringResource(it.text) } ?: if (disabledLook && !active) unavailableText else subtitle
     Surface(
         onClick = onClick,
         enabled = available,

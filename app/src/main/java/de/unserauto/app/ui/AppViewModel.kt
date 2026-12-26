@@ -6,6 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import de.unserauto.app.data.CommandFailure
+import de.unserauto.app.data.CommandResult
 import de.unserauto.app.data.HaClient
 import de.unserauto.app.data.HaError
 import de.unserauto.app.data.SecureStore
@@ -42,8 +44,11 @@ sealed interface CommandPhase {
     data class Sending(override val action: Action) : CommandPhase
     data class Waiting(override val action: Action) : CommandPhase
     data class Succeeded(override val action: Action, val at: Instant) : CommandPhase
-    data class Failed(override val action: Action, val at: Instant, val reason: HaError?) : CommandPhase
+    data class Failed(override val action: Action, val at: Instant) : CommandPhase
 }
+
+/** A failed command to explain to the user; [action] is null for waking the car. */
+data class FailureNotice(val action: Action?, val reason: CommandFailure)
 
 data class SetupForm(
     val url: String,
@@ -101,6 +106,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Error of the last schedule change, shown on the schedule screens. */
     var scheduleError by mutableStateOf<HaError?>(null)
+        private set
+
+    /** The failure currently explained in a dialog; stays until the user closes it. */
+    var failure by mutableStateOf<FailureNotice?>(null)
         private set
 
     /** True while the wake-up request is being sent. */
@@ -305,13 +314,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             Action.CHARGE_LIMIT_OFF -> e.chargeLimitOff
             Action.LIGHTS -> e.lights
         }
+        val wantLocked = when (action) {
+            Action.LOCK -> true
+            Action.UNLOCK -> false
+            else -> null
+        }
         val statusBefore = vehicle?.commandStatusChanged
+        failure = null
         command = CommandPhase.Sending(action)
         viewModelScope.launch {
             try {
                 c.callService("button", "press", entityId)
             } catch (err: HaError) {
-                command = CommandPhase.Failed(action, Instant.now(), err)
+                fail(action, sendFailure(err, statusBefore))
                 return@launch
             }
             command = CommandPhase.Waiting(action)
@@ -320,18 +335,52 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 delay(COMMAND_POLL_MS)
                 refresh()
                 val v = vehicle ?: continue
-                if (!v.commandPending && v.commandStatusChanged != null && v.commandStatusChanged != statusBefore) {
-                    val failed = v.commandStatus?.contains("fehl", ignoreCase = true) == true
-                    command = if (failed) {
-                        CommandPhase.Failed(action, Instant.now(), null)
-                    } else {
-                        CommandPhase.Succeeded(action, Instant.now())
+                if (v.commandPending || v.commandStatus == null || !v.statusChangedSince(statusBefore)) continue
+                when (val result = CommandResult.parse(v.commandStatus, wantLocked)) {
+                    CommandResult.InProgress -> Unit
+                    CommandResult.Success -> {
+                        command = CommandPhase.Succeeded(action, Instant.now())
+                        return@launch
                     }
-                    return@launch
+                    is CommandResult.Failure -> {
+                        fail(action, result.reason)
+                        return@launch
+                    }
                 }
             }
-            command = CommandPhase.Failed(action, Instant.now(), null)
+            fail(action, if (connectionError == null) CommandFailure.TIMEOUT else CommandFailure.UNREACHABLE)
         }
+    }
+
+    fun dismissFailure() {
+        failure = null
+    }
+
+    private fun fail(action: Action, reason: CommandFailure) {
+        command = CommandPhase.Failed(action, Instant.now())
+        failure = FailureNotice(action, reason)
+    }
+
+    private fun VehicleState.statusChangedSince(before: String?) =
+        commandStatusChanged != null && commandStatusChanged != before
+
+    /** Finds out why Home Assistant did not accept a button press. */
+    private suspend fun sendFailure(err: HaError, statusBefore: String?): CommandFailure = when (err) {
+        HaError.Unauthorized -> CommandFailure.UNAUTHORIZED
+        HaError.Unreachable -> CommandFailure.UNREACHABLE
+        is HaError.BadResponse -> {
+            // The REST answer carries no reason, but the integration often records one.
+            refresh()
+            val v = vehicle
+            val recorded = if (v != null && v.statusChangedSince(statusBefore)) CommandResult.parse(v.commandStatus) else null
+            when {
+                recorded is CommandResult.Failure && recorded.reason != CommandFailure.UNCLEAR -> recorded.reason
+                v?.commandPending == true -> CommandFailure.BUSY
+                v?.remoteEnabled == false -> CommandFailure.BLOCKED
+                else -> CommandFailure.NOT_SENT
+            }
+        }
+        HaError.CleartextBlocked, HaError.NoVehicle -> CommandFailure.NOT_SENT
     }
 
     /** Minutes until the refresh button may wake the car again, or 0 if it may now. */
@@ -349,9 +398,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val e = entities ?: return
         if (waking || wakeLockMinutesLeft(System.currentTimeMillis()) > 0) return
         if (vehicle?.available?.contains(e.wake) != true) {
+            failure = FailureNotice(null, if (vehicle?.commandPending == true) CommandFailure.BUSY else CommandFailure.BLOCKED)
             refreshNow()
             return
         }
+        val statusBefore = vehicle?.commandStatusChanged
         waking = true
         viewModelScope.launch {
             try {
@@ -363,8 +414,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 refresh()
                 delay(30_000)
                 refresh()
+                val v = vehicle
+                if (v != null && command == null && !v.commandPending && v.statusChangedSince(statusBefore)) {
+                    val result = CommandResult.parse(v.commandStatus)
+                    if (result is CommandResult.Failure && result.reason != CommandFailure.UNCLEAR) {
+                        failure = FailureNotice(null, result.reason)
+                    }
+                }
             } catch (err: HaError) {
-                connectionError = err
+                failure = FailureNotice(null, sendFailure(err, statusBefore))
             } finally {
                 waking = false
             }

@@ -51,14 +51,12 @@
     <string name="cmd_ok_limit_on">On</string>
     <string name="cmd_ok_limit_off">Off</string>
     <string name="cmd_ok_lights">Lights are on</string>
-    <string name="cmd_failed">Failed · please try again later</string>
-    <string name="cmd_failed_unauthorized">Failed · access key invalid</string>
-    <string name="cmd_failed_unreachable">Failed · no connection to home</string>
+    <string name="cmd_failed">Failed</string>
 
     <string name="next_climate">Next climate session</string>
     <string name="connected_home">Connected to Home Assistant</string>
     <string name="connecting_home">Connecting</string>
-    <string name="remote_disabled">Remote commands are currently blocked in Home Assistant.</string>
+    <string name="remote_disabled">The car is not accepting remote commands right now. In Home Assistant, open Settings, then Devices &amp; services, and check whether Stellantis Vehicles needs a new sign-in.</string>
 
     <string name="error_offline_title">No connection to home</string>
     <string name="error_offline_body">This phone cannot reach Home Assistant right now, so commands are not possible.</string>
@@ -145,4 +143,34 @@
     <string name="day_fr">Fr</string>
     <string name="day_sa">Sa</string>
     <string name="day_so">Su</string>
+
+    <string name="fail_title">%1$s did not work</string>
+    <string name="fail_title_unknown">%1$s: not confirmed</string>
+    <string name="name_climate_start">Start climate</string>
+    <string name="name_climate_stop">Stop climate</string>
+    <string name="name_limit_on">Turn on charge limit</string>
+    <string name="name_limit_off">Turn off charge limit</string>
+    <string name="name_wake">Wake the car</string>
+    <string name="fail_door_open">A door or the boot is still open. Close everything and try again.</string>
+    <string name="fail_door_open_or_key">Either a door is still open or the key is inside the car. Check both and try again.</string>
+    <string name="fail_key_inside">The key is still inside the car. Take it out and try again.</string>
+    <string name="fail_engine_running">The car is still switched on. Switch it off and try again.</string>
+    <string name="fail_already_done">The car reports that this is already done. The app may lag behind for a moment.</string>
+    <string name="fail_wait">This command was carried out just now. Wait a moment before trying again.</string>
+    <string name="fail_car_communication">There was a connection problem inside the car. Try again in a few minutes.</string>
+    <string name="fail_rate_limit">Too many commands were sent in a short time. Wait about 20 minutes, then try again.</string>
+    <string name="fail_privacy">Privacy mode is switched on in the car. Switch it off on the car screen, then commands work again.</string>
+    <string name="fail_not_compatible">Your car does not support this command.</string>
+    <string name="fail_refused">The car refused the command and gave no reason. Try again in a few minutes.</string>
+    <string name="fail_timeout">The car did not answer. It may have no reception, for example in an underground car park. It is not certain whether the command was carried out. Please check the car.</string>
+    <string name="fail_unclear">The car did not clearly confirm the command. Please check the car.</string>
+    <string name="fail_busy">The car is still working on another command. Wait until it is finished, then try again.</string>
+    <string name="fail_not_sent">Home Assistant could not send the command to the car. Try again in a few minutes. If it still fails, check the Stellantis Vehicles integration in Home Assistant.</string>
+    <string name="fail_unreachable">The connection to home was lost. It is not certain whether the command still arrived. Check Wi-Fi or WireGuard, and check the car.</string>
+    <string name="tile_offline">No connection</string>
+    <string name="tile_blocked">Remote commands blocked</string>
+    <string name="tile_busy">Another command is running</string>
+    <string name="tile_battery_low">Battery too low</string>
+    <string name="error_vehicle_title">No car found</string>
+    <string name="sched_error_ha">Home Assistant could not save the change. Check the schedule and try again.</string>
 </resources>

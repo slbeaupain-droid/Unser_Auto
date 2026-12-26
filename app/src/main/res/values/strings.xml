@@ -51,14 +51,12 @@
     <string name="cmd_ok_limit_on">Eingeschaltet</string>
     <string name="cmd_ok_limit_off">Ausgeschaltet</string>
     <string name="cmd_ok_lights">Licht ist an</string>
-    <string name="cmd_failed">Fehlgeschlagen · bitte später erneut versuchen</string>
-    <string name="cmd_failed_unauthorized">Fehlgeschlagen · Zugangsschlüssel ungültig</string>
-    <string name="cmd_failed_unreachable">Fehlgeschlagen · keine Verbindung nach Hause</string>
+    <string name="cmd_failed">Fehlgeschlagen</string>
 
     <string name="next_climate">Nächste Klimatisierung</string>
     <string name="connected_home">Verbunden mit Home Assistant</string>
     <string name="connecting_home">Verbindung wird aufgebaut</string>
-    <string name="remote_disabled">Fernbefehle sind in Home Assistant gerade gesperrt.</string>
+    <string name="remote_disabled">Das Auto nimmt gerade keine Fernbefehle an. Öffne in Home Assistant Einstellungen, dann Geräte &amp; Dienste, und prüfe, ob Stellantis Vehicles eine neue Anmeldung braucht.</string>
 
     <string name="error_offline_title">Keine Verbindung nach Hause</string>
     <string name="error_offline_body">Das Handy erreicht Home Assistant gerade nicht. Befehle sind deshalb nicht möglich.</string>
@@ -145,4 +143,34 @@
     <string name="day_fr">Fr</string>
     <string name="day_sa">Sa</string>
     <string name="day_so">So</string>
+
+    <string name="fail_title">%1$s hat nicht geklappt</string>
+    <string name="fail_title_unknown">%1$s: nicht bestätigt</string>
+    <string name="name_climate_start">Klimatisierung starten</string>
+    <string name="name_climate_stop">Klimatisierung stoppen</string>
+    <string name="name_limit_on">Ladegrenze einschalten</string>
+    <string name="name_limit_off">Ladegrenze ausschalten</string>
+    <string name="name_wake">Auto aufwecken</string>
+    <string name="fail_door_open">Eine Tür oder der Kofferraum ist noch offen. Schließe alles und versuche es noch einmal.</string>
+    <string name="fail_door_open_or_key">Entweder ist noch eine Tür offen oder der Schlüssel liegt im Auto. Prüfe beides und versuche es noch einmal.</string>
+    <string name="fail_key_inside">Der Schlüssel liegt noch im Auto. Nimm ihn heraus und versuche es noch einmal.</string>
+    <string name="fail_engine_running">Das Auto ist noch eingeschaltet. Schalte es aus und versuche es noch einmal.</string>
+    <string name="fail_already_done">Das Auto meldet, dass das schon erledigt ist. Die Anzeige in der App kann kurz hinterherhinken.</string>
+    <string name="fail_wait">Der Befehl wurde gerade erst ausgeführt. Warte kurz, bevor du es noch einmal versuchst.</string>
+    <string name="fail_car_communication">Im Auto gab es ein Verbindungsproblem. Versuche es in ein paar Minuten noch einmal.</string>
+    <string name="fail_rate_limit">Es wurden zu viele Befehle in kurzer Zeit gesendet. Warte etwa 20 Minuten und versuche es dann noch einmal.</string>
+    <string name="fail_privacy">Im Auto ist der Datenschutzmodus eingeschaltet. Schalte ihn am Bildschirm im Auto aus, dann funktionieren die Befehle wieder.</string>
+    <string name="fail_not_compatible">Dein Auto unterstützt diesen Befehl nicht.</string>
+    <string name="fail_refused">Das Auto hat den Befehl abgelehnt und keinen Grund genannt. Versuche es in ein paar Minuten noch einmal.</string>
+    <string name="fail_timeout">Das Auto hat nicht geantwortet. Vielleicht hat es keinen Empfang, zum Beispiel in einer Tiefgarage. Ob der Befehl ausgeführt wurde, ist nicht sicher. Sieh bitte am Auto nach.</string>
+    <string name="fail_unclear">Das Auto hat den Befehl nicht eindeutig bestätigt. Sieh bitte am Auto nach.</string>
+    <string name="fail_busy">Das Auto arbeitet noch an einem anderen Befehl. Warte, bis er fertig ist, und versuche es dann noch einmal.</string>
+    <string name="fail_not_sent">Home Assistant konnte den Befehl nicht an das Auto senden. Versuche es in ein paar Minuten noch einmal. Wenn es dann noch nicht geht, prüfe in Home Assistant die Integration Stellantis Vehicles.</string>
+    <string name="fail_unreachable">Die Verbindung nach Hause ist abgebrochen. Ob der Befehl noch angekommen ist, ist nicht sicher. Prüfe WLAN oder WireGuard und sieh am Auto nach.</string>
+    <string name="tile_offline">Keine Verbindung</string>
+    <string name="tile_blocked">Fernbefehle gesperrt</string>
+    <string name="tile_busy">Anderer Befehl läuft</string>
+    <string name="tile_battery_low">Akku zu niedrig</string>
+    <string name="error_vehicle_title">Kein Auto gefunden</string>
+    <string name="sched_error_ha">Home Assistant konnte die Änderung nicht speichern. Prüfe den Zeitplan und versuche es noch einmal.</string>
 </resources>
